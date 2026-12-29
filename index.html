@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="cache-control" content="no-cache"><meta http-equiv="pragma" content="no-cache"><meta name="build" content="2026-12-29-team-v2"><script>(function(){var B=(document.querySelector('meta[name=build]')||{}).content;if(!B||!window.fetch||!window.location)return;
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="cache-control" content="no-cache"><meta http-equiv="pragma" content="no-cache"><meta name="build" content="2026-12-29-tamm-v1"><script>(function(){var B=(document.querySelector('meta[name=build]')||{}).content;if(!B||!window.fetch||!window.location)return;
 function go(u){try{location.replace(u)}catch(e){}}
 setTimeout(function(){
  var base=location.pathname;var url=base+'?__spb='+Date.now();
@@ -10,14 +10,15 @@ setTimeout(function(){
   try{if(sessionStorage.getItem(k)===m[1])return;sessionStorage.setItem(k,m[1])}catch(e){}
   go(base+'?v='+encodeURIComponent(m[1]));
  }).catch(function(){});
-},1200);})();</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Study Partner"><meta name="theme-color" content="#13296b"><link rel="apple-touch-icon" sizes="180x180" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><meta name="robots" content="noindex, nofollow"><!-- build: V11 Study Partner rename 2026-12-06 -->
-<title>Study Partner</title><style id="main-css">html, body, #root { margin: 0; min-height: 100%; }
+},1200);})();</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="TAMMّ"><meta name="theme-color" content="#13296b"><link rel="apple-touch-icon" sizes="180x180" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><meta name="robots" content="noindex, nofollow"><!-- build: TAMM rename 2026-12-29 -->
+<title>TAMM</title><style id="main-css">html, body, #root { margin: 0; min-height: 100%; }
 body { background: var(--ds-page); }
 .sa { --sa-navy:#13296b; --sa-blue:#1f4aa8; --sa-gold:#2f9e4f; --sa-bg:#f3f7fc; max-width: 520px; margin: 0 auto; font-family: inherit; color:#12233f; }
 .sa * { box-sizing: border-box; }
 .sa-head { display:flex; align-items:center; gap:14px; padding:14px; border-radius:18px; background:linear-gradient(135deg,var(--sa-navy),var(--sa-blue)); color:#fff; margin-bottom:16px; }
 .sa-head b { display:block; font-size:18px; }
 .sa-head span { font-size:12px; opacity:.85; }
+.sa-shd{position:relative;display:inline-block}.sa-shd svg{position:absolute;left:50%;top:-0.74em;width:.78em;height:.46em;transform:translateX(-50%);overflow:visible}.sa-shd svg path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sa-logo { width:64px; height:64px; object-fit:contain; background:#fff; border-radius:14px; padding:4px; flex:none; }
 .sa-panel { background:var(--sa-bg); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:12px; }
 .sa-center { align-items:center; text-align:center; }
@@ -1275,7 +1276,7 @@ function mergeIn(users,over){let n=0;for(const u of users){if(!u||!u.id||!u.name
 function bkRestore(text){try{const d=JSON.parse(text);if(!d||d.app!=='must-study'||!Array.isArray(d.users))throw 0;const n=mergeIn(d.users,true);if(S.user){const f=mem.find(x=>x.id===S.user.id);if(f)S.user=f}S.bk=TX[lang].bkOk(n)}catch(e){S.bk=TX[lang].bkBad}view()}
 function appCopy(){const m=document.getElementById('main-js'),cs=document.getElementById('main-css');if(!m||!cs)return null;
  const seed=bkData(true).replace(/</g,'\\u003c');
- return '<'+'!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Study Partner</title><style id="main-css">'+cs.textContent+'</style></head><body><div id="app"></div><'+'script id="seed" type="application/json">'+seed+'</scr'+'ipt><'+'script id="main-js">'+m.textContent+'</scr'+'ipt></body></html>'}
+ return '<'+'!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAMM</title><style id="main-css">'+cs.textContent+'</style></head><body><div id="app"></div><'+'script id="seed" type="application/json">'+seed+'</scr'+'ipt><'+'script id="main-js">'+m.textContent+'</scr'+'ipt></body></html>'}
 try{const sd=document.getElementById('seed');if(sd){const d=JSON.parse(sd.textContent);if(d&&Array.isArray(d.users))mergeIn(d.users,false)}}catch(e){}
 
 const nm=s=>String(s||'').normalize('NFKD').replace(/[\u064B-\u065F\u0640\u0300-\u036f]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim().toLowerCase();
@@ -1407,10 +1408,11 @@ function pageHome(T){
  let h=`<div class="sa-hello">${T.hello} <bdi dir="ltr">${esc(U().name)}</bdi></div>${S.chk&&S.page==='home'?chkCard(T):''}${introBlock(T)}${ttToday()}`;
  h+=`<div class="sa-grid"><button class="sa-tile" data-act="go" data-v="files"><b>📁 ${T.tFiles}</b><span>${T.tFilesS}</span></button><button class="sa-tile" data-act="go" data-v="grades"><b>📊 ${T.tGrades}</b><span>${T.tGradesS}</span></button><button class="sa-tile" data-act="go" data-v="gpa"><b>🎓 ${T.tGpa}</b><span>${T.tGpaS}</span></button><button class="sa-tile" data-act="go" data-v="sched"><b>⏰ ${T.tSched}</b><span>${T.tSchedS}</span></button><button class="sa-tile" data-act="go" data-v="info"><b>📖 ${T.tInfo}</b><span>${T.tInfoS}</span></button><button class="sa-tile" data-act="go" data-v="about"><b>🏫 ${T.tAbout}</b><span>${T.tAboutS}</span></button><button class="sa-tile" data-act="go" data-v="prog"><b>📈 ${XT().tProg}</b><span>${XT().tProgS}</span></button><button class="sa-tile" data-act="go" data-v="streak"><b>${esc((U().streak&&U().streak.e)||'🔥')} ${XT().tStk}</b><span>${XT().tStkS}</span></button></div>`;
  h+=bkCard(T,false);
- h+=`<section class="sa-sec"><h3>${T.devs}</h3><div class="sa-devs"><div class="sa-dev"><img src="${IMG.anas}" alt=""><b>${T.anas}</b><span class="sa-role" dir="ltr">Founder</span><small>${T.anasD}</small></div><div class="sa-dev"><img src="${IMG.abdo}" alt=""><b>${T.abdo}</b><span class="sa-role" dir="ltr">Co-Founder</span><small>${T.abdoD}</small></div><div class="sa-dev"><img src="${IMG.moh}" alt=""><b>${T.moh}</b><span class="sa-role" dir="ltr">Developer</span><small>${T.mohD}</small></div></div></section>`;return h}
+ h+=`<section class="sa-sec"><h3>${T.devs}</h3><div class="sa-devs"><div class="sa-dev"><img src="${IMG.abdo}" alt=""><b>${T.abdo}</b><span class="sa-role" dir="ltr">Co-Founder</span><small>${T.abdoD}</small></div><div class="sa-dev"><img src="${IMG.anas}" alt=""><b>${T.anas}</b><span class="sa-role" dir="ltr">Founder</span><small>${T.anasD}</small></div><div class="sa-dev"><img src="${IMG.moh}" alt=""><b>${T.moh}</b><span class="sa-role" dir="ltr">Developer</span><small>${T.mohD}</small></div></div></section>`;return h}
+function brandName(){return lang==='ar'?'تمّ':'TAM<span class="sa-shd">M<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 4.4C1.7 1.3 4.3 1.3 5 3.6 5.7 1.3 8.3 1.3 9 4.4"/></svg></span>'}
 function view(){
- const T=TX[lang];document.documentElement.lang=lang;document.documentElement.dir=T.dir;
- let h=`<header class="sa-head has-stk"><img class="sa-logo" data-act="demo" style="cursor:default" src="${IMG.logo}" alt="logo"><div><b>Study Partner</b><span>Your Study Partner</span></div><button class="sa-ibtn" data-act="inf" aria-label="info">i</button>${streakChip()}<button class="sa-gear" data-act="gear" aria-label="${T.lang}">⚙</button>${S.menu?`<div class="sa-menu">${['ar','en','fr'].map(l=>`<button data-act="lang" data-v="${l}" class="${lang===l?'on':''}">${TX[l].name}</button>`).join('')}${streakMenu()}</div>`:''}</header>`;
+ const T=TX[lang];document.documentElement.lang=lang;document.documentElement.dir=T.dir;document.title=lang==='ar'?'تمّ':'TAMM';
+ let h=`<header class="sa-head has-stk"><img class="sa-logo" data-act="demo" style="cursor:default" src="${IMG.logo}" alt="logo"><div><b>${brandName()}</b></div><button class="sa-ibtn" data-act="inf" aria-label="info">i</button>${streakChip()}<button class="sa-gear" data-act="gear" aria-label="${T.lang}">⚙</button>${S.menu?`<div class="sa-menu">${['ar','en','fr'].map(l=>`<button data-act="lang" data-v="${l}" class="${lang===l?'on':''}">${TX[l].name}</button>`).join('')}${streakMenu()}</div>`:''}</header>`;
  const notice='';
  if(S.view==='info'&&!S.user){h+=infoPage(T,true)}else if(S.view==='admin'){
   if(!S.adminOk) h+=`<div class="sa-panel"><h3>Admin</h3><label class="sa-field"><span>${T.adminCode}</span><input id="ap" type="password" dir="ltr" autocomplete="off"></label>${S.aerr?`<p class="sa-err">${esc(S.aerr)}</p>`:''}<button class="sa-btn" data-act="aok">${T.adminGo}</button><button class="sa-link" data-act="aout">${T.back}</button></div>`;
@@ -1450,10 +1452,10 @@ function pageAbout(T){
 
 function introBlock(T){
  const I=S.intro;if(!I||!I.on)return '';
- const a1=I.sa?'':' sa-in-a',a2=(S.ans&&!I.sb)?' sa-in-b':'';I.sa=true;if(S.ans)I.sb=true;
+ const a1=I.sa?'':' sa-in-a';I.sa=true;
  let h=`<div class="sa-intro${I.out?' sa-out':''}">`;
  h+=`<div class="${a1}">${bubble('anas',`${T.q}<div class="sa-row"><button class="sa-chip ${S.ans==='yes'?'on':''}" data-act="ans" data-v="yes">${T.yes}</button><button class="sa-chip ${S.ans==='no'?'on':''}" data-act="ans" data-v="no">${T.no}</button></div>`)}</div>`;
- if(S.ans)h+=`<div class="${a2}">${bubble('abdo',S.ans==='yes'?T.aYes:T.aNo,1)}</div>`;
+ if(S.ans)h+=`<div>${bubble('abdo',S.ans==='yes'?T.aYes:T.aNo,1)}</div>`;
  return h+'</div>';
 }
 function introEnd(){const I=S.intro;if(!I||!I.on||I.out)return;I.out=true;view();setTimeout(()=>{S.intro=null;S.ans='';view()},450)}
@@ -1798,7 +1800,7 @@ function act(a,d){
  case 'reset':return;
  case 'out':S.user=null;S.pf={dept:'',year:''};S.page='home';S.code='';S.mode='login';S.err=null;S.chk=null;resetNav();break;
  case 'go':resetNav();S.page=d.v;if(d.v!=='home'&&S.chk==='ask'&&d.v!=='sched'){}break;
- case 'ans':S.ans=d.v;if(S.intro&&S.intro.on){clearTimeout(S.intro.t);S.intro.t=setTimeout(introEnd,15000)}break;
+ case 'ans':S.ans=d.v;if(S.intro&&S.intro.on){clearTimeout(S.intro.t);S.intro.t=setTimeout(introEnd,5000)}break;
  case 'dd':keep();S.dd=!S.dd;break;
  case 'dept':{keep();const p=S.user?prof():S.pf;p.dept=d.v;if(d.v==='fresh')p.year='';save();break}
  case 'year':keep();(S.user?prof():S.pf).year=d.v;save();break;
