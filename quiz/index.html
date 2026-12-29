@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13296b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MICR 214 Quiz">
+<meta name="robots" content="noindex, nofollow">
+<title>MICR 214 - 60 MCQs</title>
+<style>
+:root{--navy:#13296b;--blue:#1f4aa8;--green:#2f9e4f;--bg:#f3f7fc;--ink:#12233f;--muted:#5b6b83;--red:#c62828;--line:#d8e2ef}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;font-size:16px;line-height:1.45}
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px 104px}
+.top{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;margin-bottom:14px}
+.top img{width:50px;height:50px;border-radius:12px;background:#fff;padding:4px;object-fit:contain;flex:none}
+.top b{display:block;font-size:17px;letter-spacing:.2px}
+.top span{display:block;font-size:12px;opacity:.88;margin-top:2px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(18,48,94,.08)}
+h1{font-size:22px;margin:0 0 6px;line-height:1.25}
+h2{font-size:17px;margin:0 0 10px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);font-size:14px}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+.startlist{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-direction:column;gap:10px}
+.startlist li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#22314a}
+.startlist i{width:26px;height:26px;flex:none;border-radius:50%;background:#eaf1fb;color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.go{background:var(--green)}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 65%,rgba(243,247,252,.85) 100%)}
+.foot .inner{max-width:520px;margin:0 auto}
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px}
+.hud b{color:var(--navy);font-size:14px}
+.bar{height:7px;background:#dfe8f4;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .25s ease}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--blue);background:#eaf1fb;border-radius:99px;padding:5px 10px;margin-bottom:12px}
+.qtext{font-size:17.5px;line-height:1.42;margin:0 0 16px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;min-height:56px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.opt .letter{width:28px;height:28px;flex:none;border-radius:50%;background:#eef3fa;color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--green);background:#e9f7ee}
+.opt.correct .letter{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:#fdecec}
+.opt.wrong .letter{background:var(--red);color:#fff}
+.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:15px}
+.fb.ok{background:#e9f7ee;border:1px solid #bfe3cb}
+.fb.no{background:#fdecec;border:1px solid #f3c9c9}
+.fb .head{font-weight:700;font-size:15px;margin-bottom:4px}
+.fb.ok .head{color:#1f7a3d}
+.fb.no .head{color:#a51f1f}
+.fb .ar{margin-top:6px;font-size:15px;line-height:1.75}
+.score{text-align:center;padding:6px 0 2px}
+.pct{font-size:52px;font-weight:800;line-height:1;color:var(--navy);letter-spacing:-1px}
+.pct small{font-size:22px;font-weight:700}
+.count{color:var(--muted);font-size:14px;margin-top:6px}
+.verdict{margin-top:10px;font-size:16px;font-weight:700}
+.v-high{color:#1f7a3d}.v-mid{color:#a86400}.v-low{color:#a51f1f}
+.brk{margin-top:18px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef2f8;font-size:14px}
+.row:last-child{border-bottom:0}
+.row .name{flex:1;min-width:0}
+.row .name b{display:block;font-weight:600;font-size:14px}
+.row .name span{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.row .sc{font-weight:700;font-size:14px;white-space:nowrap}
+.row.bad .sc{color:var(--red)}
+.row.good .sc{color:var(--green)}
+.miss{margin-top:16px}
+.miss .item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.miss .qh{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.miss .qq{font-size:14.5px;font-weight:600;margin-bottom:8px;line-height:1.4}
+.miss .ans{font-size:14px;color:#1f7a3d;font-weight:600;margin-bottom:6px}
+.miss .ar{font-size:13.5px;color:#3a4a63;line-height:1.65}
+.hide{display:none!important}
+.tiny{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="../icon.png" alt="TAMM" onerror="this.style.display='none'">
+    <div>
+      <b>MICR 214 - 60 MCQs</b>
+      <span>Microbiology in Respiratory Care &middot; Respiratory Care, year 2</span>
+    </div>
+  </div>
+
+  <section id="start" class="card">
+    <h1>Test yourself on the whole syllabus</h1>
+    <p class="sub">Sixty questions over the eleven lectures, in exam style. One question at a time, the answer locks the moment you tap, and the reason comes up in Arabic.</p>
+    <ul class="startlist">
+      <li><i>1</i><span>60 questions, 5 from every lecture, plus 5 mixed comparisons.</span></li>
+      <li><i>2</i><span>Tap an option: right or wrong shows immediately with the correct answer.</span></li>
+      <li><i>3</i><span>A short Arabic reason under every question, so the point sticks.</span></li>
+      <li><i>4</i><span>At the end: your percentage and a per-lecture breakdown of what you missed.</span></li>
+    </ul>
+    <button class="btn go" id="startBtn">Start &middot; 60 questions</button>
+    <button class="btn ghost hide" id="resumeBtn" style="margin-top:10px">Resume where I stopped</button>
+    <p class="tiny">Progress is saved on this phone, so a refresh will not lose your answers.</p>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="hud">
+      <span>Question <b id="qno">1</b> of 60</span>
+      <span id="lecShort"></span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="card">
+      <span class="tag" id="lecTag"></span>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div id="fb"></div>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card">
+      <div class="score">
+        <div class="pct"><span id="pct">0</span><small>%</small></div>
+        <div class="count" id="count">0 of 60 correct</div>
+        <div class="verdict" id="verdict"></div>
+        <div class="sub ar" id="verdictAr" style="margin-top:6px"></div>
+      </div>
+      <div class="brk" id="brk"></div>
+    </div>
+    <div class="miss" id="missWrap"></div>
+    <div style="margin-top:16px">
+      <button class="btn" id="againBtn">Try again</button>
+      <a class="btn ghost" href="../" style="margin-top:10px;text-align:center;line-height:54px;text-decoration:none">Back to TAMM</a>
+    </div>
+  </section>
+</div>
+
+<div class="foot" id="foot">
+  <div class="inner"><button class="btn" id="nextBtn" disabled>Next</button></div>
+</div>
+
+<script>
+var DATA = {"title":"MICR 214 - Microbiology in Respiratory Care","subtitle":"60 MCQs - all eleven lectures","lectures":[{"n":1,"en":"Introduction to Microbiology","ar":"مقدمة في الميكروبيولوجي"},{"n":2,"en":"Bacterial Structure, Growth and Metabolism","ar":"تركيب البكتيريا ونموها"},{"n":3,"en":"Bacterial Infections of the Upper Respiratory Tract","ar":"العدوى البكتيرية للجهاز التنفسي العلوي"},{"n":4,"en":"Bacterial Infections of the Lower Respiratory Tract","ar":"العدوى البكتيرية للجهاز التنفسي السفلي"},{"n":5,"en":"Introduction to Virology","ar":"مقدمة في الفيروسات"},{"n":6,"en":"Viral Infections of the Respiratory Tract","ar":"الفيروسات التنفسية"},{"n":7,"en":"Fungal Infection","ar":"العدوى الفطرية"},{"n":8,"en":"Parasitic Infections of the Respiratory Tract","ar":"العدوى الطفيلية للجهاز التنفسي"},{"n":9,"en":"Immunity and Hypersensitivity","ar":"المناعة وفرط الحساسية"},{"n":10,"en":"Immunological Tolerance and Autoimmunity","ar":"التحمل المناعي وأمراض المناعة الذاتية"},{"n":11,"en":"Respiratory Specimen Collection","ar":"جمع عينات الجهاز التنفسي"},{"n":12,"en":"Mixed - comparisons across the syllabus","ar":"مقارنات شاملة"}],"questions":[{"lec":1,"q":"A microorganism measures about 1 micrometre, has a single circular chromosome, 70S ribosomes and no membrane-bound organelles. To which group does it belong?","options":["Fungi","Viruses","Bacteria","Protozoa"],"answer":2,"reason":"البكتيريا بدائية النواة: كروموسوم واحد دائري، رايبوسومات 70S، ومفيش عضيات غشائية. الفطريات والبروتوزوا حقيقية النواة بـ80S وبنواة حقيقية."},{"lec":1,"q":"Which of the following is not a cell at all?","options":["Influenza virus","Entamoeba histolytica","Candida albicans","Streptococcus pneumoniae"],"answer":0,"reason":"الفيروس مش خلية: مادة وراثية وكابسيد بروتين، وبيتكاثر جوه خلية العائل بس لأنها هي اللي بتوفر ماكينة تصنيع البروتين."},{"lec":1,"q":"Antibiotics that bind the bacterial 70S ribosome do not damage human cells because human ribosomes are:","options":["50S","40S","60S","80S"],"answer":3,"reason":"رايبوسوم الإنسان 80S (60S + 40S) والبكتيريا 70S (50S + 30S)، والفرق ده هو أساس انتقائية المضاد الحيوي."},{"lec":1,"q":"Who was the first to study bacteria under the microscope?","options":["Antonie van Leeuwenhoek","Alexander Fleming (penicillin)","Louis Pasteur (vaccine work)","Robert Koch (TB culture)"],"answer":0,"reason":"ليوفنهوك أول واحد شاف البكتيريا بالمجهر في أواخر القرن السابع عشر. باستور وكوخ أثبتوا دور البكتيريا كمسببات للأمراض."},{"lec":1,"q":"Which feature is shared by prokaryotic and eukaryotic cells?","options":["A peptidoglycan wall","A nuclear membrane","Binary fission","Ribosomes and ATP"],"answer":3,"reason":"المشترك بينهم: الجينات، ATP، الرايبوسومات، غشاء الخلية، والسيتوبلازم. النواة والبيبتيدوجليكان والانقسام الثنائي للبكتيريا بس."},{"lec":2,"q":"In the Gram stain, which reagent acts as the mordant?","options":["Safranin","Crystal violet","Alcohol-acetone","Iodine"],"answer":3,"reason":"اليود هو الـmordant: بيكوّن مركب مع الكريستال فيوليت جوه الجدار فيثبته قبل خطوة إزالة اللون بالكحول."},{"lec":2,"q":"A Gram-negative rod causes septic shock in an ICU patient. Which cell wall component is responsible?","options":["Teichoic acid","Capsular polysaccharide","Lipopolysaccharide","Peptidoglycan"],"answer":2,"reason":"الـLPS في الغشاء الخارجي للجرام سالب هو الإندوتوكسين اللي بيسبب الصدمة. التيكويك أسيد موجود في الجرام موجب بس."},{"lec":2,"q":"Why does boiling fail to sterilise instruments contaminated with Clostridium tetani spores?","options":["Spores resist boiling and need an autoclave","They die after 30 minutes at 37 C","They are killed only when the sample is dried out","They are destroyed by alcohol and soap within minutes"],"answer":0,"reason":"الإندوسبور مقاوم للحرارة والمواد الكيميائية، والغليان مش بيقتله. لازم الأوتوكلاف على 121 درجة لمدة 20 إلى 30 دقيقة."},{"lec":2,"q":"Penicillin acts on the bacterial cell wall. In which phase of the growth curve is it most effective?","options":["Lag phase","Stationary phase","Log phase","Decline phase"],"answer":2,"reason":"البيتا لاكتام بيشتغل على بناء الجدار أثناء الانقسام، وأسرع انقسام بيحصل في الـlog phase. في الـlag مفيش انقسام أصلًا."},{"lec":2,"q":"Which antibiotic acts on the 50S ribosomal subunit?","options":["Tetracycline","Vancomycin","Erythromycin","Gentamicin"],"answer":2,"reason":"احفظ Buy AT 30, CEll at 50: أمينوجليكوزيد وتتراسيكلين على 30S، كلورامفينيكول وإريثروميسين على 50S. فانكومايسين بيشتغل على الجدار."},{"lec":3,"q":"A 7-year-old has fever, purulent tonsillar exudate and tender cervical nodes, with no cough. The swab grows bacitracin-sensitive, catalase-negative, beta-haemolytic colonies. Which factor is most important for resisting phagocytosis?","options":["Streptokinase","Erythrogenic toxin","Hyaluronidase","M protein"],"answer":3,"reason":"بروتين M هو أهم عامل ضراوة في S. pyogenes وبيمنع البلعمة. الستريبتوكيناز بيحل الجلطات والهيالورونيداز بينشر العدوى."},{"lec":3,"q":"A child has mild fever, sore throat, a grey membrane on the tonsils and a bull neck. The organism is a Gram-positive club-shaped rod in Chinese-letter arrangement. Its exotoxin acts by:","options":["Lysing red blood cells","Activating plasmin","Blocking protein synthesis","Degrading connective tissue"],"answer":2,"reason":"توكسين الدفتيريا بيمنع تصنيع البروتين في الخلية. الشكل المميز: عصيات عصوية موجبة جرام بترتيب الحروف الصينية."},{"lec":3,"q":"An ASO titre of 400 units in a patient who had a sore throat three weeks ago means:","options":["Diphtheria carrier state","Recent strep infection","Staphylococcal pneumonia","Active tuberculosis"],"answer":1,"reason":"ASO أكثر من 200 وحدة معناها عدوى حديثة بميكروب group A strep، وبعدها ممكن يحصل روماتيزم قلبي أو التهاب كبيبات."},{"lec":3,"q":"Which organism is a Gram-negative diplococcus causing otitis media and bronchitis in COPD patients?","options":["Staphylococcus aureus","Corynebacterium diphtheriae","Moraxella catarrhalis","Streptococcus pneumoniae"],"answer":2,"reason":"موراكسيلا كاتاراليس: مكور مزدوج سالب جرام من عائلة Neisseriaceae، بتحب مرضى COPD ونقص المناعة، ومفيش ليها تطعيم لحد الآن."},{"lec":3,"q":"In acute otitis media of a 2-year-old child, the commonest causative organism is:","options":["Streptococcus pneumoniae","Escherichia coli from the gut","Pseudomonas aeruginosa","Group B streptococcus (agalactiae)"],"answer":0,"reason":"في الأطفال: S. pneumoniae هو الأكثر شيوعًا، وبعده H. influenzae وM. catarrhalis. في حديثي الولادة ممكن E. coli والمكورات العنقودية."},{"lec":4,"q":"A 60-year-old alcoholic man has pneumonia with thick mucoid currant-jelly sputum. The likely organism is:","options":["Klebsiella pneumoniae","Streptococcus pneumoniae","Pseudomonas aeruginosa","Mycobacterium tuberculosis"],"answer":0,"reason":"كليبسيلا: عصية سالبة جرام مغلّفة، مستعمرات مخاطية وبلغم جيلي توت. من عوامل الخطر إدمان الكحول."},{"lec":4,"q":"A ventilated ICU patient develops pneumonia. Culture shows an oxidase-positive Gram-negative rod with green pigment and a grape-like odour. Which virulence factor stops protein synthesis?","options":["Pyocyanin","Exotoxin A","Endotoxin","Pneumolysin"],"answer":1,"reason":"PEEP: فوسفوليبيز C، إندوتوكسين، إكسوتوكسين A بيعطل EF-2 فيوقف تصنيع البروتين، وأصباغ بيوسيانين وبيوفيردين."},{"lec":4,"q":"Which two tests best separate S. pneumoniae from viridans streptococci?","options":["Optochin and bile solubility","Oxidase and lactose fermentation","Bacitracin and ASO titre","Catalase and coagulase"],"answer":0,"reason":"المكور الرئوي حساس للأوبتوشين وبيذوب في الصفراء، والفيريدانس مقاوم وغير ذائب. الاتنين ألفا هيموليتيك ومش سهل تفرقهم بالشكل."},{"lec":4,"q":"A nursing student vaccinated with BCG has a positive Mantoux test. Which test better shows whether she is infected with TB?","options":["Repeat Mantoux test","Chest X-ray","Sputum ZN smear","IGRA blood test"],"answer":3,"reason":"الـIGRA مش بيتأثر بالـBCG لأن الأنتيجينات خاصة بالسل. المانتو بيدي نتيجة إيجابية كاذبة بعد التطعيم."},{"lec":4,"q":"A 6-month-old with epiglottitis grows a small Gram-negative coccobacillus needing X and V factors. Which medium is required?","options":["Chocolate agar","Mannitol salt agar","Lowenstein-Jensen medium","MacConkey agar"],"answer":0,"reason":"المستدمية النزلية محتاجة عاملي X وV، وبتحتاج chocolate agar. النوع b هو اللي بيعمل التهاب لسان المزمار والتهاب سحايا."},{"lec":5,"q":"The structure formed by a viral genome plus its capsid is called the:","options":["Virion spike","Plasmid","Envelope","Nucleocapsid"],"answer":3,"reason":"الجينوم مع الكابسيد يساوي nucleocapsid، ولو فيه غلاف دهني إضافي يبقى الفيروس مغلف."},{"lec":5,"q":"Which of these is a double-stranded RNA virus?","options":["Influenza virus","Rotavirus","Measles virus","HIV"],"answer":1,"reason":"روتافيروس هو الاستثناء dsRNA. أغلب فيروسات الـRNA أحادية الشريط زي الإنفلونزا وHIV والحصبة."},{"lec":5,"q":"HIV infects helper T cells because its surface protein binds to:","options":["Sialic acid","ACE2","CD4","MHC-I"],"answer":2,"reason":"الـtropism بيعتمد على المستقبلات: HIV بيرتبط بـCD4 على خلايا T المساعدة، وفيروس كورونا بيرتبط بـACE2."},{"lec":5,"q":"Which statement about non-enveloped viruses is correct?","options":["They cannot infect the respiratory tract at all","They are always DNA viruses with a capsid","They persist on surfaces and resist drying","Soap and alcohol destroy them within seconds"],"answer":2,"reason":"المغلف هش قدام الصابون والكحول والجفاف. غير المغلف زي الرينو والأدينو بيعيش على الأسطح فترة أطول، وده مهم في مكافحة العدوى."},{"lec":5,"q":"A man bitten by a stray dog develops a virus that travels along peripheral nerves to the brain. This route is:","options":["Viraemic spread","Local spread","Neural spread","Lymphatic spread"],"answer":2,"reason":"الانتشار العصبي هو طريق داء الكلب، وأحيانًا الهربس وشلل الأطفال. أغلب الانتشار الجهازي بيكون عن طريق الدم viraemia."},{"lec":6,"q":"A 2-year-old has a barking cough, hoarse voice and inspiratory stridor. The most likely agent is:","options":["RSV (respiratory syncytial virus)","Rhinovirus (over 100 serotypes)","Parainfluenza virus","Adenovirus (serotypes 1 to 7)"],"answer":2,"reason":"الكروب: كحة نابحة وصرير شهيقي، سببه باراإنفلونزا. مفيش تطعيم ولا مضاد فيروسي، والوقاية contact precautions."},{"lec":6,"q":"A child has fever, cough, coryza and conjunctivitis, then white spots on the buccal mucosa, then a rash starting on the face. Which precautions are required?","options":["Droplet precautions","Standard precautions only","Airborne precautions","Contact precautions"],"answer":2,"reason":"الحصبة: الثلاثة Cs ثم بقع Koplik ثم طفح من الوجه لتحت. معدية جدًا وتنتقل بالهواء، فمطلوب عزل airborne وN95."},{"lec":6,"q":"A major change of influenza haemagglutinin by reassortment between human and animal strains, producing a pandemic, is called:","options":["Tropism","Antigenic variation","Antigenic drift","Antigenic shift"],"answer":3,"reason":"Shift تغير كبير بالـreassortment، نادر، وبيدي وباء عالمي زي H1N1 سنة 2009. الـdrift طفرات صغيرة متكررة بتعمل أوبئة موسمية."},{"lec":6,"q":"A premature 4-month-old presents in winter with wheeze, poor feeding and hypoxia. Infected cells fuse into syncytia. Which precautions are needed?","options":["Droplet","None","Airborne","Contact"],"answer":3,"reason":"دي RSV bronchiolitis: الطفل المبتسر، الشتاء، والسينسيتيا. الوقاية contact precautions مع غسيل الإيدين."},{"lec":6,"q":"Which virus is non-enveloped, resistant to common disinfectants, and survives on doorknobs and in pool water?","options":["Measles virus","Adenovirus","Varicella-zoster virus","Influenza virus"],"answer":1,"reason":"الأدينو فيروس غير مغلف وdsDNA، مقاوم للمطهرات، وبيعمل برد وكروب والتهاب ملتحمة ونزلة معوية."},{"lec":7,"q":"A fungus grows as a yeast at 37 degrees in tissue and as a mould at 22 degrees. It is:","options":["Cryptococcus neoformans","Aspergillus fumigatus","Candida albicans","Histoplasma capsulatum"],"answer":3,"reason":"الفطريات ثنائية الشكل: خميرة في الحرارة وميسيليوم في البرودة، زي هستوبلازما وبلاستوميسيس وكوكسيديوديس."},{"lec":7,"q":"A patient with an old healed TB cavity has a mobile mass inside the cavity on CT. The diagnosis is:","options":["Aspergilloma","Mucormycosis","Invasive aspergillosis","Allergic bronchopulmonary aspergillosis"],"answer":0,"reason":"الكرة الفطرية aspergilloma بتتكون في تجاويف الرئة القديمة زي السل. الشكل الغزوي في نقص المناعة، والحساسي في مرضى الربو."},{"lec":7,"q":"Aflatoxin produced by Aspergillus flavus in spoiled grain mainly causes:","options":["Liver damage and cancer","Acute kidney failure","Retinal lesions and blindness","Meningitis and encephalitis"],"answer":0,"reason":"الأفلاتوكسين سام للكبد ومسرطن، وبيتكون في الحبوب الفاسدة. من أشكال الأسبيرجيللس الأربعة في المحاضرة."},{"lec":7,"q":"A poorly controlled diabetic presents with facial pain, black necrotic palate and sinus invasion. Treatment is:","options":["Penicillin and drainage","Surgery plus amphotericin","Fluconazole alone for six weeks","Observation and oxygen only"],"answer":1,"reason":"موكورمايكوزيس في مريض الحماض السكري: غزو للجيوب والأوعية. العلاج استئصال جراحي واسع مع أمفوتيريسين."},{"lec":7,"q":"Which medium is used for the culture of fungi?","options":["Chocolate agar","Mannitol salt agar","Lowenstein-Jensen medium","Sabouraud dextrose agar"],"answer":3,"reason":"SDA هو الوسط القياسي للفطريات، وبيتحضن على 37 و25 درجة. الفحص المبدئي بـPAS أو Giemsa."},{"lec":8,"q":"A patient who eats raw crabs develops chronic cough, chest pain and blood-stained sputum, and eggs are found in the sputum. Treatment is:","options":["Metronidazole","Amphotericin B","Albendazole","Praziquantel"],"answer":3,"reason":"باراجونيمس فيسترماني دودة الرئة: العدوى بأكل كابوريا أو جمبري غير مطبوخ، والبيض في البلغم، والعلاج برازيكوانتيل."},{"lec":8,"q":"In hydatid disease, the definitive host of Echinococcus granulosus is the:","options":["Dog","Human","Camel","Sheep"],"answer":0,"reason":"الكلب هو العائل النهائي، الدودة البالغة في أمعائه الدقيقة. الإنسان عائل وسطي عرضي، والطور المعدي هو البيضة."},{"lec":8,"q":"Which distribution of hydatid cysts is correct?","options":["Lung 66 percent, liver 22 percent","Liver 66 percent, lung 22 percent","Liver 40 percent, lung 40 percent","Brain 66 percent, liver 22 percent"],"answer":1,"reason":"الكبد 66% وبعده الرئة 22%، ثم الكلى 3% والعظام 2% والمخ 1%."},{"lec":8,"q":"A child with Ascaris has transient cough and wheeze, eosinophilia and a mottled chest X-ray. Sputum shows Charcot-Leyden crystals. This is:","options":["Hydatid cyst","Tropical pulmonary eosinophilia","Loeffler's syndrome","Paragonimiasis"],"answer":2,"reason":"لوفلر: هجرة يرقات الديدان المعوية زي الأسكاريس والأنكلوستوما والسترونجيلويدس في الرئة، مؤقتة وبتتحل لوحدها."},{"lec":8,"q":"A patient with night cough and wheeze has marked eosinophilia and high IgE, but no microfilariae in blood. The vector is:","options":["Anopheles mosquito","Culex mosquito","Sand fly","Tick"],"answer":1,"reason":"دي Tropical pulmonary eosinophilia بسبب W. bancrofti، والناقل بعوضة كيوليكس. غياب المايكروفيلاريا من الدم هو الـoccult filariasis."},{"lec":9,"q":"T lymphocytes acquire their specificity and tolerance in the:","options":["Lymph nodes","Bone marrow","Spleen","Thymus"],"answer":3,"reason":"الثايموس عضو ليمفاوي أولي لنضج خلايا T. نقي العظم بينضج فيه خلايا B، والطحال والعقد أعضاء ثانوية."},{"lec":9,"q":"The complement fragment that acts as an opsonin is:","options":["C3a","C5b","C5a","C3b"],"answer":3,"reason":"C3b للـopsonisation، وC3a وC5a بيعملوا التهاب، والمركب النهائي بيعمل تحلل للخلية lysis."},{"lec":9,"q":"A patient develops hypotension, wheezing and urticaria ten minutes after a penicillin injection. The antibody involved is:","options":["IgE","IgG","IgM","IgA"],"answer":0,"reason":"فرط حساسية نوع I: IgE على الخلايا البدينة ثم degranulation. العلاج الأساسي أدرينالين مع كورتيزون ومضاد هيستامين."},{"lec":9,"q":"The tuberculin test is read at 48 to 72 hours because it is a:","options":["Type IV reaction","Type II reaction","Type III reaction","Type I reaction"],"answer":0,"reason":"النوع الرابع خلايا Th1 وماكروفاجات من غير أجسام مضادة، وبياخد 48 إلى 72 ساعة. بنقيس التصلب induration مش الاحمرار."},{"lec":9,"q":"A neutropenic patient develops disseminated aspergillosis. This is explained by failure of:","options":["Humoral immunity","Cell-mediated immunity only","Complement only","Innate phagocyte defence"],"answer":3,"reason":"المناعة الفطرية بالنيوتروفيل والماكروفاج هي الأساس ضد الفطريات، ونقص العدلات بيدي عدوى فطرية منتشرة."},{"lec":10,"q":"Deletion of strongly self-reactive immature T cells inside the thymus is called:","options":["Anergy","Molecular mimicry","Central tolerance","Peripheral tolerance"],"answer":2,"reason":"التحمل المركزي في الثايموس لخلايا T ونقي العظم لخلايا B بالحذف أو التعديل. التحمل الطرفي في الأنسجة والأعضاء الثانوية."},{"lec":10,"q":"Which mechanism controls self-reactive lymphocytes that escape into peripheral tissues?","options":["Class switching","Negative selection","Complement lysis","Regulatory T cells"],"answer":3,"reason":"التحمل الطرفي بيعتمد على الموت المبرمج للخلايا الذاتية التفاعلية وخلايا T المنظمة regulatory T cells."},{"lec":10,"q":"A child develops rheumatic heart disease after a streptococcal throat infection. The mechanism is:","options":["Direct valve invasion","Immune complex deposition","Molecular mimicry","IgE mediated reaction"],"answer":2,"reason":"التشابه الجزيئي بين بروتين M وأنسجة القلب. من أسباب فشل التحمل: الاستعداد الوراثي والعدوى والهرمونات والبيئة."},{"lec":10,"q":"Which of the following is an organ-specific autoimmune disease?","options":["Systemic lupus erythematosus","Myasthenia gravis","Scleroderma","Rheumatoid arthritis"],"answer":1,"reason":"الوحيدة المحددة لعضو هنا هي myasthenia gravis. الـSLE والروماتويد والتصلب الجهازي أمراض جهازية بمضادات أجسام غير محددة للنسيج."},{"lec":10,"q":"Which statement about the treatment of autoimmune disease is correct?","options":["Vaccines prevent further relapses every year","It permanently cures the disease in most cases","Antibiotics are the main line of treatment here","It controls disease with immunosuppressants"],"answer":3,"reason":"العلاج بيسيطر ومش بيشفي: مثبطات مناعة وكورتيزون ورعاية تلطيفية، مع تشخيص بالتاريخ والفحص والمعمل والأشعة."},{"lec":11,"q":"Which of the following is an upper respiratory tract specimen?","options":["Bronchoalveolar lavage","Nasopharyngeal swab","Transthoracic needle aspirate","Induced sputum"],"answer":1,"reason":"عينات الجهاز العلوي: مسحة أنف بلعومي أو بلعومي. الـBAL والـTTNA والبلغم المستحث عينات سفلية."},{"lec":11,"q":"A patient cannot expectorate but a sputum sample is needed. The best method is:","options":["Saliva sample","Tracheal aspirate","Induced sputum","Transthoracic aspirate"],"answer":2,"reason":"البلغم المستحث برذاذ محلول ملحي مفرط التوتر، للمرضى اللي مش قادرين يطلعوا بلغم أو عندهم نقص مناعة."},{"lec":11,"q":"The commonest complication of transthoracic needle aspiration is:","options":["Otitis media","Pneumothorax","Sinusitis","Conjunctivitis"],"answer":1,"reason":"مضاعفات الـTTNA: استرواح صدري ونزيف ونادرًا انسداد هوائي. الخطر بيزيد مع السن والأمراض المصاحبة وكبر الآفة."},{"lec":11,"q":"A sputum sample shows many squamous epithelial cells and is mostly saliva. The correct action is to:","options":["Culture as lower tract","Start TB treatment","Request a new sample","Report normal flora"],"answer":2,"reason":"العينة السيئة: لعاب وخلايا حرشفية كتير يعني تلوث بفلورا الفم. العينة الجيدة قيحية، خلايا حرشفية قليلة وعدلات كتير."},{"lec":11,"q":"Which instruction should be given before sputum collection?","options":["Rinse with water only, cough deeply","Collect saliva early in the morning","Brush the teeth and use a mouthwash first","Collect the sample after a heavy meal"],"answer":0,"reason":"الصبح بدري قبل الأكل، ممنوع غسيل الأسنان أو غسول الفم، مضمضة ماء بس وكحة عميقة من الصدر. اللعاب مش بلغم."},{"lec":12,"q":"Which infection requires airborne precautions with an N95 respirator?","options":["Adenoviral conjunctivitis","RSV bronchiolitis","Pulmonary tuberculosis","Influenza"],"answer":2,"reason":"الـairborne للسل والحصبة والجديري المائي. الإنفلونزا droplet، والـRSV والباراإنفلونزا contact، والأدينو contact ودروبلت."},{"lec":12,"q":"Which organism is acid-fast because of mycolic acid in its wall?","options":["Pseudomonas aeruginosa (oxidase positive)","Klebsiella pneumoniae (mucoid)","Mycobacterium tuberculosis","Haemophilus influenzae (X and V)"],"answer":2,"reason":"حامض المايكوليك بيمنع إزالة اللون في صبغة Ziehl-Neelsen، فتظهر عصيات حمراء على خلفية زرقاء."},{"lec":12,"q":"Which organism is an obligate intracellular bacterium causing atypical pneumonia?","options":["Legionella pneumophila","Chlamydia psittaci","Bordetella pertussis","Acinetobacter baumannii"],"answer":1,"reason":"الكلاميديا، وكذلك الكوكسيلا، إجبارية داخل الخلية. الليجيونيلا والبورديتيلا والأسينيتوباكتر عصيات سالبة جرام لكن مش إجبارية."},{"lec":12,"q":"BCG vaccine used against tuberculosis is:","options":["A toxoid vaccine","A live attenuated M. bovis","A polysaccharide vaccine","A killed whole-cell vaccine"],"answer":1,"reason":"BCG سلالة حية موهنة من M. bovis، 0.1 مل داخل الأدمة في عضلة الدالية، وفي مصر بتتعمل خلال أول شهر."},{"lec":12,"q":"Which respiratory pathogen has no available vaccine?","options":["Measles virus","Parainfluenza virus","Influenza virus","Streptococcus pneumoniae"],"answer":1,"reason":"مفيش تطعيم للباراإنفلونزا ولا لـEBV، وتطعيم الموراكسيلا لسه تحت التطوير. الحصبة MMR والإنفلونزا موسمي والمكور الرئوي متعدد السكاريد ومقترن."}]};
+var KEY = 'micr214.quiz.v1';
+var LEC = {};
+DATA.lectures.forEach(function(l){ LEC[l.n] = l; });
+var QS = DATA.questions;
+var TOTAL = QS.length;
+var state = { idx: 0, answers: [] };
+for (var i = 0; i < TOTAL; i++) state.answers.push(null);
+
+function $(id){ return document.getElementById(id); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return false;
+    var s = JSON.parse(raw);
+    if(!s || !s.answers || s.answers.length !== TOTAL) return false;
+    state = { idx: Math.min(s.idx|0, TOTAL-1), answers: s.answers };
+    return state.answers.some(function(a){ return a !== null; });
+  }catch(e){ return false; }
+}
+function clearSave(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+function lecLabel(n){
+  var l = LEC[n];
+  if(!l) return '';
+  return n === 12 ? 'Mixed - comparisons' : ('Lecture ' + l.n + ' - ' + l.en);
+}
+
+function showStart(){
+  $('start').classList.remove('hide');
+  $('quiz').classList.add('hide');
+  $('result').classList.add('hide');
+  $('foot').classList.add('hide');
+  var has = state.answers.some(function(a){ return a !== null; });
+  $('resumeBtn').classList.toggle('hide', !has);
+  if(has){
+    var done = state.answers.filter(function(a){ return a !== null; }).length;
+    $('resumeBtn').textContent = 'Resume - question ' + (state.idx + 1) + ' of ' + TOTAL + ' (' + done + ' answered)';
+  }
+}
+
+function renderQuestion(){
+  var i = state.idx, q = QS[i], chosen = state.answers[i];
+  $('start').classList.add('hide');
+  $('result').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  $('foot').classList.remove('hide');
+  $('qno').textContent = (i + 1);
+  $('lecShort').textContent = q.lec === 12 ? 'Mixed' : ('Lec ' + q.lec);
+  $('barFill').style.width = ((i) / TOTAL * 100) + '%';
+  $('lecTag').textContent = lecLabel(q.lec);
+  $('qtext').textContent = q.q;
+  var box = $('opts');
+  box.innerHTML = '';
+  q.options.forEach(function(text, j){
+    var b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.innerHTML = '<span class="letter">' + 'ABCD'[j] + '</span><span>' + esc(text) + '</span>';
+    b.addEventListener('click', function(){ answer(j); });
+    box.appendChild(b);
+  });
+  var fb = $('fb');
+  fb.innerHTML = '';
+  var next = $('nextBtn');
+  next.disabled = true;
+  next.textContent = (i === TOTAL - 1) ? 'See my score' : 'Next';
+  if(chosen !== null) paint(chosen);
+}
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function paint(chosen){
+  var i = state.idx, q = QS[i];
+  var btns = $('opts').children;
+  for (var j = 0; j < btns.length; j++){
+    var b = btns[j];
+    b.disabled = true;
+    if(j === q.answer) b.classList.add('correct');
+    else if(j === chosen) b.classList.add('wrong');
+    else b.classList.add('dim');
+  }
+  var ok = chosen === q.answer;
+  var fb = $('fb');
+  fb.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' +
+    '<div class="head">' + (ok ? 'Correct' : 'Not quite - the answer is ' + 'ABCD'[q.answer]) + '</div>' +
+    '<div class="ar">' + esc(q.reason) + '</div></div>';
+  var next = $('nextBtn');
+  next.disabled = false;
+}
+
+function answer(j){
+  var i = state.idx;
+  if(state.answers[i] !== null) return;
+  state.answers[i] = j;
+  save();
+  paint(j);
+}
+
+function next(){
+  if(state.answers[state.idx] === null) return;
+  if(state.idx === TOTAL - 1){ finish(); return; }
+  state.idx++;
+  save();
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function finish(){
+  var right = 0, per = {};
+  QS.forEach(function(q, i){
+    per[q.lec] = per[q.lec] || { right: 0, total: 0 };
+    per[q.lec].total++;
+    if(state.answers[i] === q.answer){ right++; per[q.lec].right++; }
+  });
+  var pct = Math.round(right / TOTAL * 100);
+  $('pct').textContent = pct;
+  $('count').textContent = right + ' of ' + TOTAL + ' correct';
+  var v = $('verdict'), va = $('verdictAr');
+  v.className = 'verdict';
+  if(pct >= 90){ v.classList.add('v-high'); v.textContent = 'Exam ready.'; va.textContent = 'جاهز للامتحان، راجع بس النقط اللي غلطت فيها.'; }
+  else if(pct >= 75){ v.classList.add('v-high'); v.textContent = 'Solid - polish the gaps.'; va.textContent = 'مستواك كويس، راجع المحاضرات اللي فيها أخطاء بس.'; }
+  else if(pct >= 60){ v.classList.add('v-mid'); v.textContent = 'Getting there - revise the weak lectures.'; va.textContent = 'محتاج مراجعة، ابدأ بالمحاضرات اللي فيها أكتر من غلطة.'; }
+  else { v.classList.add('v-low'); v.textContent = 'Go back to the lectures first.'; va.textContent = 'راجع المحاضرات من الأول، خصوصًا اللي فيها أخطاء كتير.'; }
+
+  var brk = $('brk');
+  brk.innerHTML = '<h2 style="margin-bottom:4px">By lecture</h2>';
+  Object.keys(per).map(Number).sort(function(a,b){ return a-b; }).forEach(function(n){
+    var d = per[n];
+    var row = document.createElement('div');
+    var bad = d.right < d.total;
+    row.className = 'row ' + (bad ? 'bad' : 'good');
+    var l = LEC[n];
+    var name = n === 12 ? 'Mixed comparisons' : ('Lecture ' + l.n);
+    var sub = n === 12 ? 'across the syllabus' : l.en;
+    row.innerHTML = '<div class="name"><b>' + esc(name) + '</b><span>' + esc(sub) + '</span></div>' +
+      '<div class="sc">' + d.right + '/' + d.total + '</div>';
+    brk.appendChild(row);
+  });
+
+  var miss = $('missWrap');
+  var missed = [];
+  QS.forEach(function(q, i){ if(state.answers[i] !== q.answer) missed.push(i); });
+  if(!missed.length){
+    miss.innerHTML = '<div class="card"><h2 style="margin:0">Nothing wrong. All sixty.</h2><p class="sub" style="margin:6px 0 0">You can go into tomorrow calm.</p></div>';
+  } else {
+    miss.innerHTML = '<div class="card"><h2 style="margin:0 0 4px">What to look at again (' + missed.length + ')</h2><p class="sub" style="margin:0">Each one with the right answer and the reason.</p></div>';
+    missed.forEach(function(i){
+      var q = QS[i];
+      var d = document.createElement('div');
+      d.className = 'item';
+      d.innerHTML = '<div class="qh">Q' + (i + 1) + ' &middot; ' + esc(lecLabel(q.lec)) + '</div>' +
+        '<div class="qq">' + esc(q.q) + '</div>' +
+        '<div class="ans">' + 'ABCD'[q.answer] + '. ' + esc(q.options[q.answer]) + '</div>' +
+        '<div class="ar">' + esc(q.reason) + '</div>';
+      miss.appendChild(d);
+    });
+  }
+  $('quiz').classList.add('hide');
+  $('start').classList.add('hide');
+  $('result').classList.remove('hide');
+  $('foot').classList.add('hide');
+  window.scrollTo(0, 0);
+}
+
+function restart(){
+  for (var i = 0; i < TOTAL; i++) state.answers[i] = null;
+  state.idx = 0;
+  clearSave();
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+$('startBtn').addEventListener('click', function(){
+  for (var i = 0; i < TOTAL; i++) state.answers[i] = null;
+  state.idx = 0;
+  save();
+  renderQuestion();
+});
+$('resumeBtn').addEventListener('click', function(){
+  if(state.answers[state.idx] !== null && state.idx < TOTAL - 1) state.idx++;
+  renderQuestion();
+});
+$('nextBtn').addEventListener('click', next);
+$('againBtn').addEventListener('click', restart);
+
+(function boot(){
+  var has = load();
+  if(has){ showStart(); }
+  else { showStart(); }
+})();
+</script>
+</body>
+</html>
